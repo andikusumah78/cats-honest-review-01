@@ -12,10 +12,17 @@ REVIEW = (
 
 
 def validate_line(line: str) -> str:
-    """The gate: UTF-8 text of 1 to 120 characters, not only whitespace."""
+    """The gate: UTF-8 text of 1 to 120 characters, not only whitespace.
+
+    The entry is one line, so an embedded newline is rejected too —
+    the judge compares single lines, and a wrapped line would read as
+    two entries in one file.
+    """
     text = line.strip()
     if not text:
         raise ValueError("entry is empty")
+    if "\n" in text or "\r" in text:
+        raise ValueError("entry must be a single line")
     if len(text) > 120:
         raise ValueError(f"entry is {len(text)} characters, over the 120 limit")
     return text
